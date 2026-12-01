@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ponce_mobprog/screens/home_screen.dart';
-import 'package:ponce_mobprog/screens/newsfeed_screen.dart';
 
 void main() {
   runApp(const MainApp());
@@ -21,24 +20,41 @@ class MainApp extends StatelessWidget {
       builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Facebook Replication',
-          initialRoute: '/home',
-
-          
+          title: 'Chatter',
+          theme: ThemeData(
+            useMaterial3: true,
+            scaffoldBackgroundColor: const Color(0xFFF4F0FF),
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: const Color(0xFF7952B8),
+              primary: const Color(0xFF7952B8),
+              secondary: const Color(0xFF9B7BD3),
+              surface: Colors.white,
+            ),
+            appBarTheme: const AppBarTheme(
+              backgroundColor: Colors.white,
+              foregroundColor: Color(0xFF7952B8),
+              elevation: 1,
+              centerTitle: false,
+            ),
+            bottomNavigationBarTheme:
+                const BottomNavigationBarThemeData(
+              backgroundColor: Colors.white,
+              selectedItemColor: Color(0xFF7952B8),
+              unselectedItemColor: Color(0xFF817A8F),
+              type: BottomNavigationBarType.fixed,
+              showUnselectedLabels: true,
+              showSelectedLabels: true,
+            ),
+          ),
           localizationsDelegates: const [
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-
           supportedLocales: const [
             Locale('en', 'US'),
           ],
-
-          routes: {
-            '/newsfeed': (context) => const NewsfeedScreen(),
-            '/home': (context) => const HomeScreen(),
-          },
+          home: const HomeScreen(),
         );
       },
     );
