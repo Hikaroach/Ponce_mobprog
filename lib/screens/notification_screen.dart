@@ -1,7 +1,5 @@
-
 import 'package:flutter/material.dart';
-import 'package:ponce_mobprog/constants.dart';
-import 'package:ponce_mobprog/widgets/notification.dart';
+import 'package:ponce_mobprog/widgets/custom_info.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -9,37 +7,40 @@ class NotificationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: appBackground,
+      color: Colors.white,
       child: ListView(
         children: const [
-          NotificationWidget(
+          CustomInfo(
             name: 'Tony Stark',
-            post: 'I am Iron Man.',
-            description: 'Tony liked your post. 5 minutes ago',
+            post: 'Liked your post.',
+            description: '2 minutes ago',
+            avatarImage: 'https://picsum.photos/seed/tonyprofile/200/200',
           ),
 
           Divider(height: 1),
 
-          NotificationWidget(
+          CustomInfo(
             name: 'Steve Rogers',
-            post: 'I can do this all day!',
-            description: 'Steve commented on your post. 20 minutes ago',
+            post: 'Commented on your post.',
+            description: '15 minutes ago',
+            avatarPath: 'assets/images/steve_rogers.jpg',
           ),
 
           Divider(height: 1),
 
-          NotificationWidget(
+          CustomInfo(
             name: 'Natasha Romanoff',
-            post: 'Keeping things under control.',
-            description: 'Natasha mentioned you in a comment. 1 hour ago',
+            post: 'Started following you.',
+            description: '1 hour ago',
+            avatarImage: 'https://picsum.photos/seed/natasha/200/200',
           ),
 
           Divider(height: 1),
 
-          NotificationWidget(
-            name: 'Thor Odinson',
-            post: 'Another glorious day!',
-            description: 'Thor liked your photo. Yesterday',
+          CustomInfo(
+            name: 'Bruce Banner',
+            post: 'Mentioned you in a comment.',
+            description: 'Yesterday',
           ),
 
           Divider(height: 1),

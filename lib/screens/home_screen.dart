@@ -1,8 +1,11 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'package:ponce_mobprog/constants.dart';
 import 'package:ponce_mobprog/screens/newsfeed_screen.dart';
 import 'package:ponce_mobprog/screens/notification_screen.dart';
+import 'package:ponce_mobprog/screens/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -16,13 +19,37 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final PageController _pageController = PageController();
 
-  final List<String> _pageTitles = [
+  final List<String> _titles = [
     'Chatter',
     'Friends',
     'Notifications',
     'Profile',
     'Menu',
   ];
+
+  late final List<Widget> _pages = [
+    const NewsfeedScreen(),
+    const SimplePage(
+      title: 'Friends',
+      icon: Icons.people,
+      description: 'Connect with your friends on Chatter.',
+    ),
+    const NotificationScreen(),
+    const ProfileScreen(),
+    const SimplePage(
+      title: 'Menu',
+      icon: Icons.menu,
+      description: 'Explore more Chatter features.',
+    ),
+  ];
+
+  void _onTappedBar(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+
+    _pageController.jumpToPage(index);
+  }
 
   @override
   void dispose() {
@@ -33,58 +60,47 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF4F0FF),
       appBar: AppBar(
+        backgroundColor: Colors.white,
+        shadowColor: fbTextColorWhite,
+        elevation: 2,
         title: Text(
-          _pageTitles[_selectedIndex],
-          style: const TextStyle(
-            fontSize: 25,
-            fontWeight: FontWeight.bold,
+          _titles[_selectedIndex],
+          style: TextStyle(
             color: fbPrimary,
+            fontSize: ScreenUtil().setSp(25),
+            fontWeight: FontWeight.bold,
           ),
         ),
         actions: [
           IconButton(
             onPressed: () {},
-            icon: const Icon(Icons.search),
+            icon: Icon(Icons.search, color: fbPrimary),
           ),
           IconButton(
             onPressed: () {},
-            icon: const Icon(Icons.message),
+            icon: Icon(Icons.message, color: fbPrimary),
           ),
         ],
       ),
-
       body: PageView(
         controller: _pageController,
+        children: _pages,
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
           });
         },
-        children: const [
-          NewsfeedScreen(),
-          SimplePage(
-            icon: Icons.people,
-            title: 'Friends',
-            description: 'Connect and discover your friends.',
-          ),
-          NotificationScreen(),
-          SimplePage(
-            icon: Icons.person,
-            title: 'Your Profile',
-            description: 'Your profile information will appear here.',
-          ),
-          SimplePage(
-            icon: Icons.menu,
-            title: 'Menu',
-            description: 'Explore more features of Chatter.',
-          ),
-        ],
       ),
-
       bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
         currentIndex: _selectedIndex,
         onTap: _onTappedBar,
+        selectedItemColor: fbPrimary,
+        unselectedItemColor: Colors.grey,
+        showUnselectedLabels: true,
+        showSelectedLabels: true,
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
@@ -110,61 +126,45 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
-
-  void _onTappedBar(int value) {
-    setState(() {
-      _selectedIndex = value;
-    });
-
-    _pageController.jumpToPage(value);
-  }
 }
 
 class SimplePage extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String description;
-
   const SimplePage({
     super.key,
-    required this.icon,
     required this.title,
+    required this.icon,
     required this.description,
   });
+
+  final String title;
+  final IconData icon;
+  final String description;
 
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              icon,
-              size: 75,
-              color: fbPrimary,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            icon,
+            size: 65,
+            color: fbPrimary,
+          ),
+          const SizedBox(height: 15),
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
             ),
-            const SizedBox(height: 16),
-            Text(
-              title,
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: fbDarkPrimary,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              description,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 15,
-                color: appMutedText,
-              ),
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            description,
+            style: const TextStyle(color: Colors.grey),
+          ),
+        ],
       ),
     );
   }
