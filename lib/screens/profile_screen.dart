@@ -64,13 +64,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
       length: 3,
       child: Column(
         children: [
-          // PROFILE HEADER
+         
           Container(
             color: Colors.white,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // COVER PHOTO AND PROFILE PICTURE
+               
                 Stack(
                   clipBehavior: Clip.none,
                   children: [
@@ -118,7 +118,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                       SizedBox(height: ScreenUtil().setHeight(12)),
 
-                      // FOLLOWERS AND FOLLOWING
+                    
                       Row(
                         children: [
                           CustomText(
@@ -153,7 +153,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                       SizedBox(height: ScreenUtil().setHeight(15)),
 
-                      // PROFILE BUTTONS
+                  
                       Row(
                         children: [
                           Expanded(
@@ -198,7 +198,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ),
 
-                // PROFILE TABS
+            
                 TabBar(
                   indicatorColor: fbPrimary,
                   labelColor: fbPrimary,
@@ -213,7 +213,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
 
-          // TAB CONTENT
+       
           Expanded(
             child: TabBarView(
               children: [
@@ -228,7 +228,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // POSTS TAB
+  
   Widget _posts() {
     return ListView(
       padding: EdgeInsets.zero,
@@ -269,7 +269,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // ABOUT TAB
+
   Widget _about() {
     return ListView(
       padding: EdgeInsets.zero,
@@ -295,7 +295,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // PHOTOS TAB
+  
   Widget _photos() {
     return GridView.count(
       primary: false,

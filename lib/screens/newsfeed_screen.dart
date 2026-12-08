@@ -8,7 +8,7 @@ class NewsfeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       children: const [
-        // STEVE ROGERS - ASSET AVATAR, NO POST IMAGE
+   
         PostCard(
           userName: 'Steve Rogers',
           postContent: 'I can do this all day! #AvengersAssemble',
@@ -18,7 +18,7 @@ class NewsfeedScreen extends StatelessWidget {
           avatarPath: 'assets/images/steve_rogers.jpg',
         ),
 
-        // TONY STARK - ASSET AVATAR AND ASSET POST IMAGE
+    
         PostCard(
           userName: 'Tony Stark',
           postContent:
@@ -30,7 +30,7 @@ class NewsfeedScreen extends StatelessWidget {
           imagePath: 'assets/images/iron_man.jpg',
         ),
 
-        // NATASHA ROMANOFF - NETWORK AVATAR AND NETWORK POST IMAGE
+        
         PostCard(
           userName: 'Natasha Romanoff',
           postContent: 'Ready for the next mission!',
